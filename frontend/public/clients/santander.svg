@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Santander brand mark — placeholder tipografico. Sustituir por asset oficial.
+  Color corporativo: #EC0000.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 40" role="img" aria-label="Santander">
+  <title>Santander</title>
+  <rect x="0" y="0" width="120" height="40" rx="4" fill="#EC0000"/>
+  <text
+    x="60"
+    y="25"
+    fill="#FFFFFF"
+    font-family="'Inter', 'Helvetica Neue', 'Arial', sans-serif"
+    font-weight="700"
+    font-size="13"
+    letter-spacing="0.5"
+    text-anchor="middle"
+  >Santander</text>
+</svg>

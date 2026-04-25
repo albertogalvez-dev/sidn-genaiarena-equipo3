@@ -1,0 +1,19 @@
+.next/
+node_modules/
+.git/
+.gitignore
+
+# Environment files — never bake secrets into the image
+.env
+.env.local
+.env.*.local
+
+# Dev/test artifacts
+npm-debug.log*
+README.md
+*.md
+
+# Editor and OS metadata
+.DS_Store
+.vscode/
+*.tsbuildinfo

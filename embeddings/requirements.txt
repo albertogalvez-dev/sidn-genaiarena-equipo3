@@ -1,0 +1,16 @@
+# =============================================================================
+# embeddings/requirements.txt
+#
+# Dependencies for the embedding pipeline (embeddings/pipeline/run.py).
+#
+# google-cloud-aiplatform  — Vertex AI SDK. Provides TextEmbeddingModel and
+#                            the vertexai.init() call. Pinned to <2.0.0 to
+#                            avoid breaking changes on the v2 boundary.
+#
+# google-cloud-bigquery    — BigQuery client for reading mart rows and writing
+#                            embedding vectors. Pinned to <4.0.0 for stability.
+# =============================================================================
+
+google-cloud-aiplatform>=1.90.0,<2.0.0
+google-cloud-bigquery>=3.30.0,<4.0.0
+google-cloud-bigquery-storage>=2.25.0,<3.0.0

@@ -1,0 +1,1 @@
+#TODO: Score agent que devuelve 1 al 10 según competidores

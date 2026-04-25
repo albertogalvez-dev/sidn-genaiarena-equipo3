@@ -1,0 +1,26 @@
+# =============================================================================
+# ingestion/requirements.txt
+#
+# Pin versions once confirmed working in CI. Use >= for now during dev.
+# Run: pip install -r requirements.txt
+# =============================================================================
+
+# Core pipeline runtime
+dlt[bigquery]>=1.21.0         # data load tool with BigQuery destination
+google-cloud-bigquery-storage>=2.25.0,<3.0.0  # optional BigQuery Storage API client for faster reads and no client warning
+pyyaml>=6.0                   # YAML config parsing
+pydantic>=2.0                 # config schema validation
+feedparser>=6.0.11            # blog connector: RSS/Atom parsing
+trafilatura>=1.12.2           # blog connector: clean article extraction
+requests>=2.32.0              # blog connector: feed discovery/http fetch
+
+# Source connectors (uncomment when implementing each connector — Step 3)
+# newsapi-python>=0.2.7        # news connector: NewsAPI.org article search
+# apify-client>=1.7            # social connectors: Instagram, TikTok, Facebook, LinkedIn
+
+# Dev and test
+pytest>=8.0
+pytest-mock>=3.14
+
+# dbt-core is maintained separately under transform/requirements.txt
+# so ingestion runtime images stay focused on extraction/load only.

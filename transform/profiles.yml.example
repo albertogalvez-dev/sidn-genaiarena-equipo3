@@ -1,0 +1,12 @@
+sidn_benchmark:
+  target: dev
+  outputs:
+    dev:
+      type: bigquery
+      method: oauth
+      project: replace-with-your-gcp-project-id
+      dataset: dev_staging
+      location: europe-southwest1
+      threads: 4
+      timeout_seconds: 300
+      priority: interactive

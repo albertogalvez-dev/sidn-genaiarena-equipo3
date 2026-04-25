@@ -1,0 +1,216 @@
+version: 2
+
+models:
+  - name: stg_blog
+    description: "Staging model for blog article records."
+    columns:
+      - name: competitor_name
+        tests: [not_null]
+      - name: industry
+        tests: [not_null]
+      - name: source_type
+        tests:
+          - not_null
+          - accepted_values:
+              values: ["blog"]
+
+  - name: stg_newsapi_query
+    description: "Staging model for news article records from NewsAPI."
+    columns:
+      - name: competitor_name
+        tests: [not_null]
+      - name: industry
+        tests: [not_null]
+      - name: source_type
+        tests:
+          - not_null
+          - accepted_values:
+              values: ["newsapi_query"]
+
+  - name: stg_apify_instagram_handle
+    description: "Staging model for Instagram connector output."
+    columns:
+      - name: competitor_name
+        tests: [not_null]
+      - name: industry
+        tests: [not_null]
+      - name: source_type
+        tests:
+          - not_null
+          - accepted_values:
+              values: ["apify_instagram_handle"]
+
+  - name: stg_apify_tiktok_handle
+    description: "Staging model for TikTok connector output."
+    columns:
+      - name: competitor_name
+        tests: [not_null]
+      - name: industry
+        tests: [not_null]
+      - name: source_type
+        tests:
+          - not_null
+          - accepted_values:
+              values: ["apify_tiktok_handle"]
+
+  - name: stg_apify_facebook_handle
+    description: "Staging model for Facebook connector output."
+    columns:
+      - name: competitor_name
+        tests: [not_null]
+      - name: industry
+        tests: [not_null]
+      - name: source_type
+        tests:
+          - not_null
+          - accepted_values:
+              values: ["apify_facebook_handle"]
+
+  - name: stg_apify_linkedin_handle
+    description: "Staging model for LinkedIn connector output."
+    columns:
+      - name: competitor_name
+        tests: [not_null]
+      - name: industry
+        tests: [not_null]
+      - name: source_type
+        tests:
+          - not_null
+          - accepted_values:
+              values: ["apify_linkedin_handle"]
+
+  - name: stg_apify_youtube_channel
+    description: "Staging model for YouTube connector output."
+    columns:
+      - name: competitor_name
+        tests: [not_null]
+      - name: industry
+        tests: [not_null]
+      - name: source_type
+        tests:
+          - not_null
+          - accepted_values:
+              values: ["apify_youtube_channel"]
+
+  - name: stg_semrush_domain
+    description: "Staging model for SEMrush KPI records."
+    columns:
+      - name: competitor_name
+        tests: [not_null]
+      - name: industry
+        tests: [not_null]
+      - name: source_type
+        tests:
+          - not_null
+          - accepted_values:
+              values: ["semrush_domain"]
+
+  - name: stg_google_ads_competitor_daily
+    description: "Staging model for Google Ads competitor records."
+    columns:
+      - name: competitor_name
+        tests: [not_null]
+      - name: source_type
+        tests:
+          - not_null
+          - accepted_values:
+              values: ["google_ads_competitor_daily"]
+
+  - name: stg_meta_ads_creatives_daily
+    description: "Staging model for Meta ads records."
+    columns:
+      - name: competitor_name
+        tests: [not_null]
+      - name: source_type
+        tests:
+          - not_null
+          - accepted_values:
+              values: ["meta_ads_creatives_daily"]
+
+  - name: stg_tiktok_ads_competitor_daily
+    description: "Staging model for TikTok Ads records."
+    columns:
+      - name: competitor_name
+        tests: [not_null]
+      - name: source_type
+        tests:
+          - not_null
+          - accepted_values:
+              values: ["tiktok_ads_competitor_daily"]
+
+  - name: stg_google_reviews_events
+    description: "Staging model for Google Reviews events."
+    columns:
+      - name: competitor_name
+        tests: [not_null]
+      - name: source_type
+        tests:
+          - not_null
+          - accepted_values:
+              values: ["google_reviews_events"]
+
+  - name: stg_trustpilot_reviews_events
+    description: "Staging model for Trustpilot review events."
+    columns:
+      - name: competitor_name
+        tests: [not_null]
+      - name: source_type
+        tests:
+          - not_null
+          - accepted_values:
+              values: ["trustpilot_reviews_events"]
+
+  - name: stg_glassdoor_reviews_events
+    description: "Staging model for Glassdoor review events."
+    columns:
+      - name: competitor_name
+        tests: [not_null]
+      - name: source_type
+        tests:
+          - not_null
+          - accepted_values:
+              values: ["glassdoor_reviews_events"]
+
+  - name: stg_x_posts_daily
+    description: "Staging model for X/Twitter posts."
+    columns:
+      - name: competitor_name
+        tests: [not_null]
+      - name: source_type
+        tests:
+          - not_null
+          - accepted_values:
+              values: ["x_posts_daily"]
+
+  - name: stg_web_page_change_events
+    description: "Staging model for website page change events."
+    columns:
+      - name: competitor_name
+        tests: [not_null]
+      - name: source_type
+        tests:
+          - not_null
+          - accepted_values:
+              values: ["web_page_change_events"]
+
+  - name: stg_web_vitals_daily
+    description: "Staging model for web vitals and indexation records."
+    columns:
+      - name: competitor_name
+        tests: [not_null]
+      - name: source_type
+        tests:
+          - not_null
+          - accepted_values:
+              values: ["web_vitals_daily"]
+
+  - name: stg_llm_visibility_events
+    description: "Staging model for AI/LLM visibility events."
+    columns:
+      - name: competitor_name
+        tests: [not_null]
+      - name: source_type
+        tests:
+          - not_null
+          - accepted_values:
+              values: ["llm_visibility_events"]

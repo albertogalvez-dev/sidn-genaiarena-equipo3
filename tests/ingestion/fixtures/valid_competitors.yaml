@@ -1,0 +1,12 @@
+competitors:
+- name: "test_competitor_a"
+  industry: "digital_marketing"
+  sources:
+    blog: "https://www.test-a.com/blog"
+    newsapi_query: "Test Competitor A"
+    apify_instagram_handle: "test_a_ig"
+
+- name: "test_competitor_b"
+  industry: "ecommerce"
+  sources:
+    blog: "https://www.test-b.com/blog"

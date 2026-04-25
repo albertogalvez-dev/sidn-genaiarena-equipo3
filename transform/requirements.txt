@@ -1,0 +1,4 @@
+# dbt transform runtime dependencies
+# Keep ranges explicit for reproducible but upgradable installs.
+dbt-core>=1.10.0,<1.11.0
+dbt-bigquery>=1.10.0,<1.11.0

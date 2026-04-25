@@ -1,0 +1,7 @@
+competitors:
+- name: "test_competitor_future"
+  industry: "digital_marketing"
+  sources:
+    blog: "https://www.test-future.com/blog"
+    youtube_channel_id: "UCxxxxxxxxxxxxxx" # not yet in schema — must not crash
+    google_trends_query: "Test Future Brand" # not yet in schema — must not crash

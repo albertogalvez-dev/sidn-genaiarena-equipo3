@@ -1,0 +1,39 @@
+version: 2
+
+models:
+  - name: tool_metricool_instagram
+    description: "Tool-first view for Metricool Instagram records in raw format."
+  - name: tool_metricool_facebook
+    description: "Tool-first view for Metricool Facebook records in raw format."
+  - name: tool_metricool_linkedin
+    description: "Tool-first view for Metricool LinkedIn records in raw format."
+  - name: tool_apify_tiktok
+    description: "Tool-first view for Apify TikTok records in raw format."
+  - name: tool_apify_youtube
+    description: "Tool-first view for Apify YouTube records in raw format."
+  - name: tool_semrush_domain
+    description: "Tool-first view for SEMrush domain KPI records in raw format."
+  - name: tool_brand24_newsapi
+    description: "Tool-first view for Brand24-like news records in raw format."
+  - name: tool_trafilatura_blog
+    description: "Tool-first view for Trafilatura blog records in raw format."
+  - name: tool_google_ads_competitor
+    description: "Tool-first view for Google Ads competitor records."
+  - name: tool_meta_ads_creatives
+    description: "Tool-first view for Meta Ads records."
+  - name: tool_tiktok_ads_competitor
+    description: "Tool-first view for TikTok Ads records."
+  - name: tool_google_reviews
+    description: "Tool-first view for Google Reviews events."
+  - name: tool_trustpilot_reviews
+    description: "Tool-first view for Trustpilot reviews."
+  - name: tool_glassdoor_reviews
+    description: "Tool-first view for Glassdoor reviews."
+  - name: tool_x_posts
+    description: "Tool-first view for X/Twitter posts."
+  - name: tool_web_page_changes
+    description: "Tool-first view for website change events."
+  - name: tool_web_vitals
+    description: "Tool-first view for web vitals records."
+  - name: tool_llm_visibility
+    description: "Tool-first view for LLM visibility records."

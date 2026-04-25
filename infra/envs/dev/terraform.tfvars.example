@@ -1,0 +1,130 @@
+# -----------------------------------------------------------------------------
+# terraform.tfvars.example (dev)
+# Copy this file to terraform.tfvars and replace placeholder values.
+# No credentials or secret values should be stored in this file.
+# -----------------------------------------------------------------------------
+
+project_id = "replace-with-your-gcp-project-id"
+region     = "europe-southwest1"
+
+prefix = "sidn"
+team   = "equipo3"
+
+labels = {
+  owner       = "equipo3"
+  cost_center = "sidn-genai-arena"
+}
+
+# Optional override. Keep null to auto-generate a valid name.
+bucket_name = null
+
+bucket_location           = "europe-southwest1"
+bucket_storage_class      = "STANDARD"
+bucket_force_destroy      = false
+bucket_versioning_enabled = false
+
+# Keep Madrid by default. Use europe-west1 only if a required downstream
+# BigQuery/Vertex feature is unavailable in europe-southwest1.
+bq_location                   = "europe-southwest1"
+bq_delete_contents_on_destroy = false
+
+bq_dataset_raw               = "raw_competitor_data"
+bq_dataset_staging           = "staging"
+bq_dataset_marts             = "marts"
+bq_dataset_vector_embeddings = "vector_embeddings"
+
+secret_names = [
+  "newsapi-key",
+  "apify-api-token",
+  "semrush-api-key"
+]
+
+cloud_run_name                = "pipeline-runner"
+cloud_run_image               = "europe-southwest1-docker.pkg.dev/replace-with-your-gcp-project-id/sidn-containers/sidn-ingestion:latest"
+cloud_run_allow_unauthenticated = false
+
+# Strategic agent service (FastAPI)
+# Replace `agent_cloud_run_image` after pushing the agent image to Artifact Registry.
+agent_cloud_run_name                  = "strategic-agent"
+agent_cloud_run_image                 = "europe-southwest1-docker.pkg.dev/replace-with-your-gcp-project-id/sidn-containers/sidn-agent:latest"
+agent_cloud_run_allow_unauthenticated = false
+
+# Optional agent runtime overrides. Base values are auto-injected from locals:
+#   GCP_PROJECT_ID, BQ_MARTS_DATASET, BQ_VECTOR_TABLE, VERTEX_REGION,
+#   VERTEX_GENERATIVE_MODEL, AGENT_MAX_EVIDENCE_ROWS
+agent_cloud_run_env_vars = {
+  AGENT_MODE = "benchmark_assistant"
+}
+
+# Add only if your agent needs extra secrets later (for example external tools).
+agent_cloud_run_secret_env = {}
+
+# Replace with org-approved model if different from default.
+agent_vertex_generative_model = "gemini-1.5-pro"
+agent_max_evidence_rows       = 10
+
+# Optional runtime overrides. Base runtime env vars are auto-injected from
+# locals (GCP_PROJECT_ID, BQ_RAW_DATASET, DLT_PIPELINE_NAME,
+# DLT_LOAD_MODE=staged, and staging bucket URL env vars).
+# Set DLT_LOAD_MODE="direct" here only if you need to bypass bucket-first mode.
+cloud_run_env_vars = {
+  PIPELINE_MODE = "weekly_benchmark"
+  REPORT_WINDOW = "7d"
+}
+
+# Secret references by env var name.
+cloud_run_secret_env = {
+  NEWSAPI_KEY = {
+    secret  = "newsapi-key"
+    version = "latest"
+  }
+  APIFY_API_TOKEN = {
+    secret  = "apify-api-token"
+    version = "latest"
+  }
+  SEMRUSH_API_KEY = {
+    secret  = "semrush-api-key"
+    version = "latest"
+  }
+}
+
+# Weekly Monday run at 03:00 Europe/Madrid.
+scheduler_job_name  = "weekly-market-benchmark"
+scheduler_region    = "europe-west1"
+scheduler_cron      = "0 3 * * 1"
+scheduler_timezone  = "Europe/Madrid"
+scheduler_http_method = "POST"
+
+# Payload for Cloud Run Jobs execute API.
+# Keep {} unless you need explicit run overrides later.
+scheduler_payload = "{}"
+
+# Future-facing hooks only (no extra resources are created by these values).
+# Vertex AI API is now explicitly enabled in main.tf (google_project_service.aiplatform).
+# Set enable_vertex_placeholders = true so the Cloud Run service receives VERTEX_REGION
+# and related env vars at runtime — required by the embedding pipeline (Phase 3 Step 2)
+# and the agent service (Phase 3 Step 3).
+vertex_region               = "europe-southwest1"
+enable_vertex_placeholders  = true
+enable_vector_placeholders  = true
+vector_store_backend        = "bigquery"
+vector_embedding_model      = "text-embedding-005"
+vector_chunk_size           = 1024
+vector_chunk_overlap        = 128
+report_comparison_window_weeks = 1
+
+# Generic source placeholders for later ingestion extension (api/scraping/etc).
+external_source_configs = {
+  sidn_blog = {
+    kind    = "api"
+    enabled = true
+    owner   = "data-team"
+    notes   = "Primary source for SIDN posts"
+  }
+  competitor_social = {
+    kind    = "scraping"
+    enabled = true
+    owner   = "data-team"
+    notes   = "Future social monitoring source"
+  }
+}

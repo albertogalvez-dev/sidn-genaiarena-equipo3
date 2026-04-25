@@ -1,0 +1,4 @@
+competitors:
+- name: "test_competitor_a"
+  sources:
+    blog: "https://www.test-a.com/blog"

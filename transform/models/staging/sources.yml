@@ -1,0 +1,44 @@
+version: 2
+
+sources:
+  - name: raw_competitor_data
+    description: "Raw ingestion tables loaded by dlt from source connectors."
+    database: "{{ env_var('GCP_PROJECT_ID', target.project) }}"
+    schema: "{{ env_var('BQ_RAW_DATASET', 'dev_raw_competitor_data') }}"
+    tables:
+      - name: blog
+        description: "Raw blog article records from blog connector."
+      - name: newsapi_query
+        description: "Raw news article records from NewsAPI connector."
+      - name: apify_instagram_handle
+        description: "Raw Instagram post records from Apify connector."
+      - name: apify_tiktok_handle
+        description: "Raw TikTok video records from Apify connector."
+      - name: apify_facebook_handle
+        description: "Raw Facebook post records from Apify connector."
+      - name: apify_linkedin_handle
+        description: "Raw LinkedIn post records from Apify connector."
+      - name: apify_youtube_channel
+        description: "Raw YouTube video records from Apify connector."
+      - name: semrush_domain
+        description: "Raw SEMrush domain-level KPI records."
+      - name: google_ads_competitor_daily
+        description: "Raw Google Ads competitor intelligence records."
+      - name: meta_ads_creatives_daily
+        description: "Raw Meta ads creative and spend records."
+      - name: tiktok_ads_competitor_daily
+        description: "Raw TikTok Ads competitor records."
+      - name: google_reviews_events
+        description: "Raw Google Reviews events."
+      - name: trustpilot_reviews_events
+        description: "Raw Trustpilot review events."
+      - name: glassdoor_reviews_events
+        description: "Raw Glassdoor review events."
+      - name: x_posts_daily
+        description: "Raw X/Twitter post records."
+      - name: web_page_change_events
+        description: "Raw website page change detection events."
+      - name: web_vitals_daily
+        description: "Raw web vitals and indexation records."
+      - name: llm_visibility_events
+        description: "Raw AI/LLM visibility tracking events."

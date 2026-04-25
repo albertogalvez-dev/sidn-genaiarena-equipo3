@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  BBVA brand mark — placeholder tipografico.
+  Sustituir por el asset oficial de marca cuando este disponible en despliegue
+  (ej: logo vectorial exportado desde el brand center del cliente).
+  El color corporativo es #004481 (BBVA Navy).
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 40" role="img" aria-label="BBVA">
+  <title>BBVA</title>
+  <rect x="0" y="0" width="120" height="40" rx="4" fill="#004481"/>
+  <text
+    x="60"
+    y="27"
+    fill="#FFFFFF"
+    font-family="'Inter', 'Helvetica Neue', 'Arial', sans-serif"
+    font-weight="800"
+    font-size="19"
+    letter-spacing="1.2"
+    text-anchor="middle"
+  >BBVA</text>
+</svg>

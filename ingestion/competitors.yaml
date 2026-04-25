@@ -1,0 +1,48 @@
+competitors:
+- name: "caixabank"
+  industry: "banking"
+  sources:
+    blog: "https://www.caixabank.com/es/actualidad.html"
+    semrush_domain: "caixabank.com"
+    newsapi_query: "CaixaBank"
+    apify_instagram_handle: "caixabank"
+    apify_tiktok_handle: "caixabank_es"
+    apify_facebook_handle: "CaixaBank"
+    apify_linkedin_handle: "caixabank"
+    apify_youtube_channel: "UC_caixabank_es"
+
+- name: "banco_santander"
+  industry: "banking"
+  sources:
+    blog: "https://www.bancosantander.es/blog"
+    semrush_domain: "bancosantander.es"
+    newsapi_query: "Banco Santander"
+    apify_instagram_handle: "santander_es"
+    apify_tiktok_handle: "santander_es"
+    apify_facebook_handle: "BancoSantander"
+    apify_linkedin_handle: "banco-santander"
+    apify_youtube_channel: "UC_santander_es"
+
+- name: "bbva"
+  industry: "banking"
+  sources:
+    blog: "https://www.bbva.es/finanzas-vistazo.html"
+    semrush_domain: "bbva.es"
+    newsapi_query: "BBVA"
+    apify_instagram_handle: "bbva"
+    apify_tiktok_handle: "bbva_es"
+    apify_facebook_handle: "BBVA"
+    apify_linkedin_handle: "bbva"
+    apify_youtube_channel: "UC_bbva_es"
+
+- name: "banco_sabadell"
+  industry: "banking"
+  sources:
+    blog: "https://www.bancsabadell.com/bsnacional/es/particulares/massabadell/"
+    semrush_domain: "bancsabadell.com"
+    newsapi_query: "Banco Sabadell"
+    apify_instagram_handle: "bancsabadell"
+    apify_tiktok_handle: "bancsabadell_es"
+    apify_facebook_handle: "BancoSabadell"
+    apify_linkedin_handle: "banco-sabadell"
+    apify_youtube_channel: "UC_sabadell_es"

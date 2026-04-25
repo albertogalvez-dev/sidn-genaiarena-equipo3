@@ -1,0 +1,99 @@
+# =============================================================================
+# .gitignore for sidn-genaiarena-equipo3
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# Terraform
+# Never commit state files, local provider cache, or real tfvars.
+# The *.example files ARE committed — they are placeholder-only templates.
+# -----------------------------------------------------------------------------
+**/.terraform/
+**/.terraform.lock.hcl
+**/terraform.tfstate
+**/terraform.tfstate.backup
+**/terraform.tfstate.*.backup
+*.tfplan
+**/*.tfplan
+**/plan.out
+*.tfvars
+!*.tfvars.example         # keep example files in git
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraformrc
+terraform.rc
+crash.log
+crash.*.log
+
+# -----------------------------------------------------------------------------
+# GCP credentials — NEVER commit these
+# -----------------------------------------------------------------------------
+service-account-key*.json
+*-credentials.json
+application_default_credentials.json
+credentials.json
+client_secret*.json
+*service-account*.json
+
+# -----------------------------------------------------------------------------
+# Python (Phase 2 — ingestion / dlt / dbt app code)
+# -----------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+.venv/
+venv/
+env/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.coverage
+.coverage
+htmlcov/
+
+# dbt artifacts
+target/
+dbt_packages/
+logs/
+.user.yml
+
+# dlt cache / state
+.dlt/
+
+# -----------------------------------------------------------------------------
+# Environment files
+# -----------------------------------------------------------------------------
+.env
+.env.*
+!.env.example
+
+# -----------------------------------------------------------------------------
+# Frontend (Next.js — Phase 3+)
+# node_modules and build output must never be committed.
+# All frontend files must live under frontend/ — not at repo root.
+# -----------------------------------------------------------------------------
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/.vercel/
+frontend/coverage/
+
+# Safety net: block accidental root-level node_modules from any branch
+node_modules/
+
+# -----------------------------------------------------------------------------
+# OS and editor noise
+# -----------------------------------------------------------------------------
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.idea/
+.vscode/settings.json
+*.code-workspace

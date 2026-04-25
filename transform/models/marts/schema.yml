@@ -1,0 +1,75 @@
+version: 2
+
+models:
+  - name: dim_datetime
+    description: "Conformed hourly date-time dimension covering at least one full synthetic year."
+    columns:
+      - name: datetime_utc
+        tests: [not_null, unique]
+      - name: calendar_date
+        tests: [not_null]
+      - name: week_start
+        tests: [not_null]
+
+  - name: mrt_competitor_weekly_benchmark
+    description: "Weekly competitor-level benchmark mart combining source activity and SEMrush KPIs."
+    columns:
+      - name: week_start
+        description: "Monday-aligned week start date for this snapshot row."
+        tests: [not_null]
+      - name: competitor_name
+        tests: [not_null]
+      - name: industry
+        tests: [not_null]
+
+  - name: mrt_source_weekly_performance
+    description: "Weekly source-level activity mart by industry and channel."
+    columns:
+      - name: week_start
+        tests: [not_null]
+      - name: industry
+        tests: [not_null]
+      - name: source_type
+        tests: [not_null]
+
+  - name: mrt_source_tool_weekly_volume
+    description: "Weekly ingestion row volumes by source and collector tool."
+    columns:
+      - name: week_start
+        tests: [not_null]
+      - name: competitor_name
+        tests: [not_null]
+      - name: source_type
+        tests: [not_null]
+      - name: collector_tool
+        tests: [not_null]
+      - name: total_rows
+        tests: [not_null]
+
+  - name: mrt_paid_media_weekly_benchmark
+    description: "Weekly paid media performance benchmark by platform and competitor."
+    columns:
+      - name: week_start
+        tests: [not_null]
+      - name: competitor_name
+        tests: [not_null]
+      - name: platform
+        tests: [not_null]
+
+  - name: mrt_reputation_weekly_overview
+    description: "Weekly review and sentiment overview by source and competitor."
+    columns:
+      - name: week_start
+        tests: [not_null]
+      - name: competitor_name
+        tests: [not_null]
+      - name: review_source
+        tests: [not_null]
+
+  - name: mrt_web_ai_weekly_overview
+    description: "Weekly web monitoring and AI visibility overview by competitor."
+    columns:
+      - name: week_start
+        tests: [not_null]
+      - name: competitor_name
+        tests: [not_null]

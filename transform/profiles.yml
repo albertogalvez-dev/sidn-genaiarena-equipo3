@@ -1,0 +1,12 @@
+sidn_benchmark:
+  target: dev
+  outputs:
+    dev:
+      type: bigquery
+      method: oauth
+      project: sidn-test-ahmed
+      dataset: dev_staging
+      location: europe-southwest1
+      threads: 4
+      timeout_seconds: 300
+      priority: interactive

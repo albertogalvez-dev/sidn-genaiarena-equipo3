@@ -1,0 +1,27 @@
+# Python caches and virtual environments
+**/__pycache__/
+**/.pytest_cache/
+**/.mypy_cache/
+**/.ruff_cache/
+**/*.pyc
+.venv/
+
+# VCS and editor files
+.git/
+.gitignore
+.vscode/
+.idea/
+
+# Other workloads — not needed for the embeddings image
+ingestion/
+transform/
+agent/
+infra/
+docs/
+tests/
+frontend/
+
+# Local artifacts
+*.log
+*.tmp
+.DS_Store

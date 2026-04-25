@@ -1,0 +1,22 @@
+# Python caches and virtual environments
+**/__pycache__/
+**/.pytest_cache/
+**/.mypy_cache/
+**/.ruff_cache/
+**/*.pyc
+.venv/
+
+# VCS and editor files
+.git/
+.gitignore
+.vscode/
+.idea/
+
+# Terraform and docs are not needed for ingestion image
+infra/
+docs/
+
+# Local artifacts
+*.log
+*.tmp
+.DS_Store

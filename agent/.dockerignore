@@ -1,0 +1,17 @@
+**/__pycache__/
+**/.pytest_cache/
+**/*.pyc
+.venv/
+.git/
+.gitignore
+.vscode/
+.idea/
+ingestion/
+transform/
+embeddings/
+infra/
+docs/
+tests/
+frontend/
+*.log
+*.tmp
